@@ -1,221 +1,371 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vídeos Virais da Shopee - +3.000 vídeos prontos para vender</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achadinhos da Shopee</title>
   <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #fff5ef;
-      color: #333;
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f9f9f9; }
+    header { background:#ff6600; color:white; padding:15px; text-align:center; }
+    nav a { margin:0 10px; color:white; text-decoration:none; }
+    .hero { text-align:center; padding:50px; background:#fff3e6; }
+    .hero h1 { margin-bottom:20px; }
+    .btn { background:#ff6600; color:white; padding:10px 20px; border:none; cursor:pointer; border-radius:4px; transition:background 0.3s; }
+    .btn:hover { background:#e65c00; }
+    .gallery { max-width:1200px; margin:0 auto; padding:20px; }
+    .categoria-section { margin:30px 0; }
+    .categoria-header { margin:0 0 15px; padding:10px 15px; background:#fff; border-left:5px solid #ff6600; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+    .categoria-header h2 { margin:0; color:#ff6600; font-size:22px; }
+    .categoria-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:25px; padding:10px 0; }
+    .video-card { background:white; border:1px solid #eee; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.08); transition:transform 0.2s ease, box-shadow 0.2s ease; }
+    .video-card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+    .video-card img { width:100%; height:150px; object-fit:cover; display:block; }
+    .video-card video {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      display:block;
+      background:#000;
     }
-    header {
-      background-color: #ff6600;
-      color: white;
-      text-align: center;
-      padding: 40px 20px;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 2.2em;
-    }
-    header p {
-      font-size: 1.2em;
-      margin-top: 10px;
-    }
-    section {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.7;
-    }
-    h2 {
-      color: #ff6600;
-      font-size: 1.8em;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-    ul li {
-      background: #fff;
-      border-left: 5px solid #ff6600;
-      margin: 10px 0;
-      padding: 10px 15px;
-      border-radius: 5px;
-    }
-    .cta {
-      text-align: center;
-      margin: 50px 0;
-    }
-    .cta a {
-      background-color: #ff6600;
-      color: white;
-      text-decoration: none;
-      padding: 15px 40px;
-      border-radius: 50px;
-      font-size: 1.2em;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-    .cta a:hover {
-      background-color: #e05500;
-    }
-    .bonus, .testimonials {
-      background: #fff;
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #222;
-      color: #ccc;
-      text-align: center;
-      padding: 20px;
-      font-size: 0.9em;
-    }
-    /* Botão fixo */
-    .fixed-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background-color: #ff6600;
-      color: white;
-      text-decoration: none;
-      padding: 14px 25px;
-      border-radius: 40px;
-      font-weight: bold;
-      font-size: 1em;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      transition: 0.3s;
-      z-index: 100;
-    }
-    .fixed-btn:hover {
-      background-color: #e05500;
-    }
-    /* Contador */
-    .countdown {
-      text-align: center;
-      background: #fff;
-      border-radius: 10px;
-      padding: 20px;
-      margin: 40px auto;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-      max-width: 600px;
-    }
-    .countdown h3 {
-      color: #ff6600;
-      margin-bottom: 10px;
-    }
-    .timer {
-      font-size: 2em;
-      font-weight: bold;
-      color: #e05500;
-    }
-    .urgency {
-      text-align: center;
-      font-size: 1.1em;
-      font-weight: bold;
-      color: #d00;
-      margin-top: 10px;
-      animation: blink 1.2s infinite;
-    }
-    @keyframes blink {
-      0%, 50%, 100% { opacity: 1; }
-      25%, 75% { opacity: 0.5; }
-    }
+    .video-card h3 { padding:12px; font-size:15px; font-weight:bold; color:#333; min-height:60px; margin:0; }
+    .video-card p { margin:0; padding:0 12px 10px; color:#555; font-size:13px; line-height:1.5; }
+    .video-card a { display:block; text-align:center; padding:12px; background:#ff6600; color:white; text-decoration:none; font-weight:bold; border-radius:0 0 10px 10px; }
+    .video-card a:hover { background:#e65c00; }
+    .video-card .admin-box { padding:10px 12px 12px; }
+    .video-card textarea { width:100%; min-height:60px; border:1px solid #ddd; border-radius:6px; padding:8px; box-sizing:border-box; margin-bottom:8px; resize:vertical; }
+    .video-card .save-description { width:100%; }
+    .video-card .delete-video { width:100%; margin-top:8px; background:#c62828; }
+    .video-card .delete-video:hover { background:#a61d1d; }
+    footer { background:#333; color:white; text-align:center; padding:20px; margin-top:40px; }
+    .upload-area { display:none; text-align:center; margin:30px; }
+    .upload-form { display:grid; gap:12px; max-width:500px; margin:0 auto; text-align:left; }
+    .upload-form input, .upload-form textarea, .upload-form select { width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; box-sizing:border-box; }
+    .upload-form textarea { min-height:80px; resize:vertical; }
   </style>
 </head>
 <body>
-
   <header>
-    <h1>🚀 +3.000 Vídeos Virais da Shopee</h1>
-    <p>Conteúdos prontos para vender todos os dias!</p>
+    <h2>Achadinhos da Shopee</h2>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Categorias</a>
+      <a href="#">Blog</a>
+      <a href="#">Contato</a>
+    </nav>
   </header>
 
-  <section>
-    <h2>💡 O que é o Pacote?</h2>
-    <p>
-      É uma coleção exclusiva com mais de <strong>3.000 vídeos virais</strong> prontos para usar em 
-      <strong>anúncios, Reels, TikTok e Instagram</strong>. 
-      São conteúdos que já provaram seu poder de viralização e conversão!
-    </p>
+  <section class="hero">
+    <h1>Descubra os melhores achadinhos da Shopee!</h1>
+    <button class="btn" id="btnGaleria">Ver Galeria</button>
+    <button class="btn" id="btnAdmin">Entrar como Admin</button>
+  </section>
 
-    <h2>🔥 O que você vai receber:</h2>
-    <ul>
-      <li>✅ +3.000 vídeos virais organizados por nicho e produto</li>
-      <li>✅ Acesso imediato e vitalício após a compra</li>
-      <li>✅ Arquivos prontos para edição e postagem</li>
-      <li>✅ Modelos de legendas e ideias de copy para anúncios</li>
-      <li>🎁 Bônus: Mini-guia de estratégias para viralizar seus vídeos</li>
-    </ul>
+  <section class="gallery">
+    <!-- Galeria será preenchida automaticamente pelo JSON -->
+  </section>
 
-    <div class="bonus">
-      <h2>💰 Por que esse pacote é indispensável:</h2>
-      <ul>
-        <li>🚀 Economize tempo e dinheiro — esqueça horas de gravação e edição</li>
-        <li>📈 Aumente suas vendas — use vídeos que já performaram e venderam</li>
-        <li>🎯 Atraia mais cliques — vídeos otimizados para prender atenção nos 3 primeiros segundos</li>
-        <li>💼 Ideal para afiliados, dropshippers e criadores de conteúdo</li>
-      </ul>
-    </div>
-
-    <div class="testimonials">
-      <h2>💬 Depoimentos</h2>
-      <p>“Comecei a usar os vídeos e em uma semana minhas vendas triplicaram!”<br><em>— Mariana L.</em></p>
-      <p>“Perfeito para quem quer começar no digital com material pronto.”<br><em>— Bruno T.</em></p>
-    </div>
-
-    <div class="countdown">
-      <h3>⚠️ BÔNUS DISPONÍVEL POR TEMPO LIMITADO!</h3>
-      <div class="timer" id="timer">00:00:00</div>
-      <div class="urgency">🔥 Restam poucas vagas com acesso ao bônus!</div>
-    </div>
-
-    <div class="cta">
-      <h2>🚀 Garanta agora seu acesso!</h2>
-      <p>Receba +3.000 vídeos virais da Shopee prontos para usar e lucrar ainda hoje!</p>
-      <a href="https://go.hotmart.com/Q102758639H?dp=1" target="_blank">QUERO MEU PACOTE AGORA</a>
+  <section class="upload-area" id="uploadArea">
+    <h2>Upload de Vídeo (Admin)</h2>
+    <div class="upload-form">
+      <input type="file" id="videoUpload" accept="video/mp4" multiple>
+      <input type="text" id="videoTitulo" placeholder="Título do vídeo (opcional para vários arquivos)">
+      <input type="text" id="videoCategoria" placeholder="Categoria do vídeo">
+      <textarea id="videoDescricao" placeholder="Descrição do vídeo"></textarea>
+      <button class="btn" id="btnEnviar">Enviar vídeos</button>
     </div>
   </section>
 
-  <a href="https://go.hotmart.com/Q102758639H?dp=1" target="_blank" class="fixed-btn">🔥 Comprar Agora</a>
-
   <footer>
-    <p>© 2025 Vídeos Virais da Shopee — Todos os direitos reservados.</p>
-    <p>Este produto não é afiliado, associado, autorizado, endossado ou de qualquer forma conectado à Shopee.</p>
+    <p>© 2026 Achadinhos da Shopee | Contato: seuemail@exemplo.com</p>
   </footer>
 
   <script>
-    // Contador regressivo (24h)
-    function startCountdown() {
-      const now = new Date();
-      const deadline = new Date();
-      deadline.setHours(23, 59, 59, 999);
+    const STORAGE_KEY = "achadinhos-videos-custom";
+    const senhaAdmin = "172217";
+    let videosBase = [];
+    let adminAtivo = false;
 
-      function updateTimer() {
-        const current = new Date();
-        const diff = deadline - current;
-        if (diff <= 0) {
-          startCountdown();
-          return;
-        }
-        const hours = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
-        const minutes = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
-        const seconds = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-        document.getElementById("timer").textContent = `${hours}:${minutes}:${seconds}`;
-      }
-
-      updateTimer();
-      setInterval(updateTimer, 1000);
+    function escapeHtml(value = "") {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    startCountdown();
-  </script>
+    function getVideoId(video, fallback = "video") {
+      if (!video) return fallback;
+      if (video.id) return String(video.id);
+      if (video.link) return String(video.link);
+      if (video.title) return String(video.title);
+      return fallback;
+    }
 
+    function getCategoria(video) {
+      if (video.categoria) return video.categoria;
+      if (video.caminho) return String(video.caminho).split("/")[0];
+      return "Outros";
+    }
+
+    function getCustomVideos() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (error) {
+        console.error("Erro ao ler vídeos salvos:", error);
+        return [];
+      }
+    }
+
+    function saveCustomVideos(videos) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+    }
+
+    function mergeVideos(baseList, customList) {
+      const merged = [...baseList];
+
+      customList.forEach((customVideo) => {
+        const existingIndex = merged.findIndex((video) => {
+          const currentId = getVideoId(video);
+          const customId = getVideoId(customVideo);
+          return currentId === customId ||
+            (video.link && customVideo.link && video.link === customVideo.link) ||
+            (video.title && customVideo.title && video.title === customVideo.title && getCategoria(video) === getCategoria(customVideo));
+        });
+
+        if (existingIndex >= 0) {
+          merged[existingIndex] = {
+            ...merged[existingIndex],
+            ...customVideo,
+            id: getVideoId(customVideo) || getVideoId(merged[existingIndex]),
+            categoria: getCategoria(customVideo) || getCategoria(merged[existingIndex]),
+            description: customVideo.description || merged[existingIndex].description || "Sem descrição."
+          };
+        } else {
+          merged.push({
+            ...customVideo,
+            id: getVideoId(customVideo),
+            categoria: getCategoria(customVideo),
+            description: customVideo.description || "Sem descrição."
+          });
+        }
+      });
+
+      return merged.map((video, index) => ({
+        ...video,
+        id: getVideoId(video, `video-${index}`),
+        categoria: getCategoria(video),
+        description: video.description || "Sem descrição."
+      }));
+    }
+
+    function renderGallery() {
+      const gallery = document.querySelector(".gallery");
+      gallery.innerHTML = "";
+
+      const customVideos = getCustomVideos();
+      const videos = mergeVideos(videosBase, customVideos);
+      const categorias = {};
+
+      videos.forEach((video) => {
+        const cat = video.categoria || "Outros";
+        if (!categorias[cat]) categorias[cat] = [];
+        categorias[cat].push(video);
+      });
+
+      const categoriasOrdenadas = Object.keys(categorias).sort((a, b) => a.localeCompare(b));
+
+      categoriasOrdenadas.forEach((categoria) => {
+        gallery.innerHTML += `
+          <section class="categoria-section">
+            <div class="categoria-header">
+              <h2>${escapeHtml(categoria)}</h2>
+            </div>
+            <div class="categoria-grid"></div>
+          </section>
+        `;
+
+        const grid = gallery.querySelector(".categoria-section:last-child .categoria-grid");
+
+        categorias[categoria].forEach((video) => {
+          const descricao = escapeHtml(video.description || "Sem descrição.");
+          const thumb = video.thumb || "https://via.placeholder.com/220x150?text=Vídeo";
+          const link = video.link || "#";
+          const isUploadedVideo = typeof link === "string" && (link.startsWith("data:video/") || link.startsWith("blob:"));
+
+          const mediaHtml = isUploadedVideo
+            ? `<video controls preload="metadata" playsinline poster="${thumb}"><source src="${link}" type="video/mp4"></video>`
+            : `<img src="${thumb}" alt="Thumbnail">`;
+
+          const actionLink = isUploadedVideo ? "" : `
+            <a href="${link}" target="_blank" rel="noopener noreferrer">Assistir</a>
+          `;
+
+          const cardAdmin = adminAtivo ? `
+            <div class="admin-box">
+              <textarea class="description-editor" data-video-id="${escapeHtml(video.id)}">${escapeHtml(video.description || "")}</textarea>
+              <button class="btn save-description" data-video-id="${escapeHtml(video.id)}">Salvar descrição</button>
+              <button class="btn delete-video" data-video-id="${escapeHtml(video.id)}">Remover vídeo</button>
+            </div>
+          ` : "";
+
+          grid.innerHTML += `
+            <div class="video-card">
+              ${mediaHtml}
+              <h3>${escapeHtml(video.title || "Vídeo sem título")}</h3>
+              <p>${descricao}</p>
+              ${cardAdmin}
+              ${actionLink}
+            </div>
+          `;
+        });
+      });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => resolve(event.target.result);
+        reader.onerror = () => reject(new Error("Não foi possível ler o vídeo."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function gerarThumbDoPrimeiroFrame(file) {
+      return new Promise((resolve, reject) => {
+        const video = document.createElement("video");
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        video.preload = "auto";
+        video.muted = true;
+        video.playsInline = true;
+
+        video.onloadeddata = () => {
+          const largura = 220;
+          const altura = 150;
+          canvas.width = largura;
+          canvas.height = altura;
+
+          try {
+            context.drawImage(video, 0, 0, largura, altura);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          } catch (error) {
+            reject(new Error("Não foi possível gerar a thumbnail."));
+          }
+        };
+
+        video.onerror = () => reject(new Error("Vídeo inválido para gerar thumbnail."));
+        video.src = URL.createObjectURL(file);
+        video.currentTime = 0.1;
+      });
+    }
+
+    document.getElementById("btnGaleria").addEventListener("click", () => {
+      document.querySelector(".gallery").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("btnAdmin").addEventListener("click", () => {
+      const senha = prompt("Digite a senha de admin:");
+      if (senha === senhaAdmin) {
+        adminAtivo = true;
+        document.getElementById("uploadArea").style.display = "block";
+        renderGallery();
+      } else {
+        alert("Acesso negado!");
+      }
+    });
+
+    document.getElementById("btnEnviar").addEventListener("click", async () => {
+      const files = Array.from(document.getElementById("videoUpload").files || []);
+      if (!files.length) {
+        alert("Nenhum vídeo selecionado!");
+        return;
+      }
+
+      const categoria = document.getElementById("videoCategoria").value.trim() || "Uploads";
+      const descricaoPadrao = document.getElementById("videoDescricao").value.trim() || "Vídeo adicionado pelo admin.";
+      const customVideos = getCustomVideos();
+
+      try {
+        for (const file of files) {
+          const titulo = document.getElementById("videoTitulo").value.trim() || file.name.replace(/\.[^/.]+$/, "");
+          const descricao = descricaoPadrao;
+          const dataUrl = await fileToDataUrl(file);
+          const thumb = await gerarThumbDoPrimeiroFrame(file);
+
+          customVideos.push({
+            id: `upload-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+            title: titulo,
+            categoria,
+            description: descricao,
+            link: dataUrl,
+            thumb: thumb
+          });
+        }
+
+        saveCustomVideos(customVideos);
+        document.getElementById("videoUpload").value = "";
+        document.getElementById("videoTitulo").value = "";
+        document.getElementById("videoCategoria").value = "";
+        document.getElementById("videoDescricao").value = "";
+        renderGallery();
+        alert(files.length > 1 ? `${files.length} vídeos adicionados com sucesso!` : "Vídeo adicionado com sucesso!");
+      } catch (error) {
+        console.error(error);
+        alert("Não foi possível adicionar os vídeos. Verifique os arquivos e tente novamente.");
+      }
+    });
+
+    document.body.addEventListener("click", (event) => {
+      const botaoSalvar = event.target.closest(".save-description");
+      if (botaoSalvar) {
+        const videoId = botaoSalvar.dataset.videoId;
+        const editor = document.querySelector(`.description-editor[data-video-id="${videoId}"]`);
+        if (!editor) return;
+
+        const customVideos = getCustomVideos();
+        const newDescription = editor.value.trim() || "Sem descrição.";
+        const currentVideos = mergeVideos(videosBase, customVideos);
+        const videoAtual = currentVideos.find((video) => getVideoId(video) === videoId);
+
+        if (!videoAtual) return;
+
+        const alvo = customVideos.findIndex((video) => getVideoId(video) === getVideoId(videoAtual) || (video.link && videoAtual.link && video.link === videoAtual.link));
+
+        if (alvo >= 0) {
+          customVideos[alvo] = { ...customVideos[alvo], ...videoAtual, description: newDescription };
+        } else {
+          customVideos.push({ ...videoAtual, description: newDescription });
+        }
+
+        saveCustomVideos(customVideos);
+        renderGallery();
+        alert("Descrição atualizada!");
+        return;
+      }
+
+      const botaoExcluir = event.target.closest(".delete-video");
+      if (!botaoExcluir) return;
+
+      const videoId = botaoExcluir.dataset.videoId;
+      const customVideos = getCustomVideos();
+      const videosAtualizados = customVideos.filter((video) => getVideoId(video) !== videoId);
+
+      saveCustomVideos(videosAtualizados);
+      renderGallery();
+      alert("Vídeo removido!");
+    });
+
+    fetch("videos.json")
+      .then((response) => response.json())
+      .then((videos) => {
+        videosBase = videos;
+        renderGallery();
+      })
+      .catch((error) => {
+        console.error("Erro ao carregar JSON:", error);
+      });
+  </script>
 </body>
 </html>
